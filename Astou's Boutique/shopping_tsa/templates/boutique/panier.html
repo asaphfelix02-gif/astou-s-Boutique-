@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mon panier - Astou_Shop{% endblock %}
+
+{% block content %}
+<main class="page-shell py-5">
+    <div class="page-heading">
+        <p>Votre sélection</p>
+        <h1>Mon panier</h1>
+    </div>
+
+    {% if messages %}
+    <div class="alert alert-info" role="alert">
+        {% for message in messages %}
+            <div>{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if panier and panier.articles.all %}
+    <div class="cart-layout">
+        <section class="cart-list">
+            {% for article in panier.articles.all %}
+            <article class="cart-item">
+                <div>
+                    <h2>{{ article.produit.nom }}</h2>
+                    <p>{{ article.produit.prix }} FCFA</p>
+                </div>
+
+                <form method="post" action="{% url 'mettre_a_jour_panier' article.id %}" class="cart-qty">
+                    {% csrf_token %}
+                    <label class="visually-hidden" for="quantite-{{ article.id }}">Quantité</label>
+                    <input id="quantite-{{ article.id }}" type="number" name="quantite" value="{{ article.quantite }}" min="1" class="form-control">
+                    <button type="submit" class="btn btn-outline-primary btn-sm">OK</button>
+                </form>
+
+                <strong>{{ article.sous_total }} FCFA</strong>
+
+                <form method="post" action="{% url 'retirer_du_panier' article.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-light cart-remove" aria-label="Retirer {{ article.produit.nom }}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </form>
+            </article>
+            {% endfor %}
+        </section>
+
+        <aside class="cart-summary">
+            <h2>Résumé</h2>
+            <div class="summary-row">
+                <span>Sous-total</span>
+                <strong>{{ panier.total }} FCFA</strong>
+            </div>
+            <div class="summary-row">
+                <span>Livraison</span>
+                <strong>À définir</strong>
+            </div>
+            <hr>
+            <div class="summary-row total">
+                <span>Total</span>
+                <strong>{{ panier.total }} FCFA</strong>
+            </div>
+            <a href="{% url 'commander' %}" class="btn btn-primary btn-lg w-100 mt-3">
+                Passer la commande
+            </a>
+            <a href="{% url 'produits_list' %}" class="btn btn-outline-primary w-100 mt-2">
+                Continuer le shopping
+            </a>
+        </aside>
+    </div>
+    {% else %}
+    <section class="empty-state">
+        <i class="fas fa-bag-shopping"></i>
+        <h2>Votre panier est vide</h2>
+        <p>Ajoutez vos articles préférés depuis la boutique.</p>
+        <a href="{% url 'produits_list' %}" class="btn btn-primary btn-lg">
+            Voir les produits
+        </a>
+    </section>
+    {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Nos Produits - Astou's Boutique{% endblock %}
+
+{% block content %}
+<section class="shop-hero boutique-hero">
+    <div class="shop-hero-content">
+        <p class="eyebrow">Boutique</p>
+        <h1>Produits tendance et service professionnel</h1>
+        <p class="hero-copy">Explorez notre sélection d’accessoires, bijoux et créations personnalisées, pensée pour vous offrir un achat simple et soigné.</p>
+        <div class="hero-cta">
+            <span class="hero-chip"><i class="fas fa-shipping-fast"></i> Livraison rapide</span>
+            <span class="hero-chip"><i class="fas fa-award"></i> Qualité premium</span>
+            <span class="hero-chip"><i class="fas fa-hand-holding-heart"></i> Service personnalisé</span>
+        </div>
+    </div>
+    <div class="shop-hero-visual boutique-visual">
+        <div class="boutique-logo-panel">
+            <img src="{% static 'images/logo.png' %}" alt="Astou's Shop" class="hero-logo" />
+        </div>
+    </div>
+</section>
+
+<main class="page-shell py-4">
+    <nav class="category-strip" aria-label="Categories">
+        <a href="{% url 'produits_list' %}" class="category-pill {% if not categorie_selectionnee %}active{% endif %}">
+            Tous les produits
+        </a>
+        {% for code, nom in categories %}
+            <a href="?categorie={{ code }}" class="category-pill {% if categorie_selectionnee == code %}active{% endif %}">
+                {% if code == 'BIRTHDAY' %}Personnalisation{% else %}{{ nom }}{% endif %}
+            </a>
+        {% endfor %}
+    </nav>
+
+    <div class="product-grid">
+        {% for produit in produits %}
+        <article class="product-card">
+            <a class="product-media d-block" href="{% url 'produit_detail' produit.id %}">
+                {% if produit.image %}
+                    <img src="{{ produit.image.url }}" alt="{{ produit.nom }}">
+                {% else %}
+                    <div class="product-placeholder">
+                        <span>{{ produit.nom }}</span>
+                    </div>
+                {% endif %}
+            </a>
+
+            <div class="product-card-body">
+                <h2 class="product-name">{{ produit.nom }}</h2>
+                <p class="product-price">{{ produit.prix }} FCFA</p>
+                <a href="{% url 'produit_detail' produit.id %}" class="btn btn-primary btn-lg w-100">
+                    <i class="fas fa-cart-shopping me-2"></i> Voir les options
+                </a>
+            </div>
+        </article>
+        {% empty %}
+        <section class="empty-state product-empty">
+            <i class="fas fa-box-open"></i>
+            <h2>Aucun produit disponible</h2>
+            <p>Les articles seront affichés ici dès qu'ils seront ajoutés à la boutique.</p>
+            <a href="https://wa.me/2250707049711" class="btn btn-info btn-lg">
+                <i class="fab fa-whatsapp me-2"></i> Commander sur WhatsApp
+            </a>
+        </section>
+        {% endfor %}
+    </div>
+</main>
+
+{% endblock %}

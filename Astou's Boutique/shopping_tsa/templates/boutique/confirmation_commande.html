@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Commande confirmée - Astou_Shop{% endblock %}
+
+{% block content %}
+<main class="page-shell py-5">
+    <section class="confirmation-hero">
+        <i class="fas fa-check-circle"></i>
+        <h1>Commande confirmée</h1>
+        <p>Merci pour votre commande. Nous vous contacterons rapidement pour finaliser les détails.</p>
+    </section>
+
+    <section class="card mb-4">
+        <div class="card-header">
+            <h2 class="h5 mb-0">Commande #{{ commande.id }}</h2>
+        </div>
+        <div class="card-body">
+            <div class="info-grid">
+                <div>
+                    <strong>Numéro de commande</strong>
+                    <span>#{{ commande.id }}</span>
+                </div>
+                <div>
+                    <strong>Date</strong>
+                    <span>{{ commande.date_creation|date:"d/m/Y H:i" }}</span>
+                </div>
+                <div>
+                    <strong>Nom</strong>
+                    <span>{{ commande.nom_client }}</span>
+                </div>
+                <div>
+                    <strong>Téléphone</strong>
+                    <span>{{ commande.telephone }}</span>
+                </div>
+                <div>
+                    <strong>Adresse</strong>
+                    <span>{{ commande.adresse }}, {{ commande.ville }}</span>
+                </div>
+                <div>
+                    <strong>Statut</strong>
+                    <span class="badge bg-info">{{ commande.get_statut_display }}</span>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Quantité</th>
+                            <th>Prix unitaire</th>
+                            <th>Sous-total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for article in commande.articles.all %}
+                        <tr>
+                            <td>{{ article.produit.nom }}</td>
+                            <td>{{ article.quantite }}</td>
+                            <td>{{ article.prix_unitaire }} FCFA</td>
+                            <td>{{ article.sous_total }} FCFA</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="summary-row total mt-3">
+                <span>Total</span>
+                <strong>{{ commande.total }} FCFA</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="alert alert-info">
+        <strong>Prochaines étapes :</strong>
+        <ul class="mb-0 mt-2">
+            <li>Votre commande sera vérifiée rapidement.</li>
+            <li>Vous serez contacté via WhatsApp ou téléphone pour confirmer les détails de livraison.</li>
+        </ul>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 justify-content-center">
+        <a href="{% url 'index' %}" class="btn btn-primary btn-lg">Retour à l'accueil</a>
+        <a href="{% url 'produits_list' %}" class="btn btn-outline-primary btn-lg">Continuer les achats</a>
+    </div>
+</main>
+{% endblock %}

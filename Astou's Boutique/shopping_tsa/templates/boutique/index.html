@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="shop-hero">
+    <div class="shop-hero-content">
+        <p class="eyebrow">Astou's Shop</p>
+        <h1 class="hero-title">Une boutique en ligne premium, nette et efficace</h1>
+        <p class="hero-copy">Bienvenue chez Astou's Shop : découvrez des articles tendance, commandez facilement et laissez-nous vous accompagner jusqu’à la livraison.</p>
+        <div class="hero-actions">
+            <a href="{% url 'produits_list' %}" class="btn btn-primary btn-lg">Voir la boutique</a>
+            <a href="https://wa.me/2250707049711" class="btn btn-muted btn-lg">Nous contacter sur WhatsApp</a>
+        </div>
+    </div>
+    <div class="shop-hero-visual">
+        <div class="logo-panel">
+            <img src="{% static 'images/logo.png' %}" alt="Astou's Shop" class="hero-logo" />
+        </div>
+    </div>
+</section>
+
+<main class="page-shell py-5">
+    <div class="page-heading">
+        <p>Essentiel</p>
+        <h1>Design minimal, impact maximal</h1>
+    </div>
+
+    <div class="simple-text-block">
+        <p>Un style professionnel sans surcharge : un contenu bien organisé, une navigation claire et une attention portée sur votre logo et vos produits.</p>
+    </div>
+</main>
+{% endblock %}

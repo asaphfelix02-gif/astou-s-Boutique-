@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 68" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">Astou's Shop logo</title>
+  <desc id="logoDesc">A framed premium logo for Astou's Shop.</desc>
+  <defs>
+    <linearGradient id="frameGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d32f2f" />
+      <stop offset="100%" stop-color="#ff8a65" />
+    </linearGradient>
+    <linearGradient id="markGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f6feb" />
+      <stop offset="100%" stop-color="#56a3ff" />
+    </linearGradient>
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="236" height="64" rx="16" fill="#fff" stroke="url(#frameGradient)" stroke-width="4" filter="url(#dropShadow)" />
+  <rect x="12" y="12" width="56" height="44" rx="12" fill="url(#markGradient)" />
+  <path d="M24 18 L24 14 C24 11.7909 25.7909 10 28 10 H40 C42.2091 10 44 11.7909 44 14 L44 18" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" />
+  <path d="M30 26 C30 22 36 22 36 26" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" />
+  <path d="M35 28 L35 38" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+  <path d="M24 38 L44 38" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+  <text x="74" y="30" font-family="Poppins, sans-serif" font-size="24" font-weight="800" fill="#12131a">Astou's</text>
+  <text x="74" y="50" font-family="Poppins, sans-serif" font-size="16" font-weight="700" fill="#6e7480">Shop</text>
+</svg>

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Passer une commande - Astou_Shop{% endblock %}
+
+{% block content %}
+<main class="page-shell py-5">
+    <div class="page-heading">
+        <p>Finalisation</p>
+        <h1>Passer la commande</h1>
+    </div>
+
+    {% if messages %}
+    <div class="alert alert-danger" role="alert">
+        {% for message in messages %}
+            <div>{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if panier and panier.articles.all %}
+    <div class="checkout-layout">
+        <form method="post" class="checkout-form">
+            {% csrf_token %}
+
+            <section class="card mb-4">
+                <div class="card-header">
+                    <h2 class="h5 mb-0">Informations personnelles</h2>
+                </div>
+                <div class="card-body">
+                    <label for="nom_client" class="form-label">Nom complet *</label>
+                    <input type="text" class="form-control form-control-lg mb-3" id="nom_client" name="nom_client" required>
+
+                    <label for="telephone" class="form-label">Téléphone WhatsApp *</label>
+                    <input type="tel" class="form-control form-control-lg mb-3" id="telephone" name="telephone" required>
+
+                    <label for="adresse" class="form-label">Adresse de livraison *</label>
+                    <input type="text" class="form-control form-control-lg mb-3" id="adresse" name="adresse" required>
+
+                    <label for="ville" class="form-label">Ville *</label>
+                    <input type="text" class="form-control form-control-lg mb-3" id="ville" name="ville" placeholder="Ex : Abidjan" required>
+                </div>
+            </section>
+
+            <button type="submit" class="btn btn-success btn-lg w-100">
+                Commander via WhatsApp
+            </button>
+            <p class="small mt-3 text-muted">La commande sera envoyée directement sur WhatsApp. Nous n'utilisons pas d'email pour confirmer.</p>
+        </form>
+
+        <aside class="cart-summary">
+            <h2>Résumé</h2>
+            {% for article in panier.articles.all %}
+            <div class="summary-row">
+                <span>{{ article.produit.nom }} x{{ article.quantite }}</span>
+                <strong>{{ article.sous_total }} FCFA</strong>
+            </div>
+            {% endfor %}
+            <hr>
+            <div class="summary-row total">
+                <span>Total</span>
+                <strong>{{ panier.total }} FCFA</strong>
+            </div>
+        </aside>
+    </div>
+    {% else %}
+    <section class="empty-state">
+        <h2>Votre panier est vide</h2>
+        <p>Ajoutez des produits avant de passer commande.</p>
+        <a href="{% url 'produits_list' %}" class="btn btn-primary">Voir la boutique</a>
+    </section>
+    {% endif %}
+</main>
+{% endblock %}
